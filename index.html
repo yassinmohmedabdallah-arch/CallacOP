@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CallcOP</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/747/747376.png">
+    <style>
+        body {
+            background-color: rgb(0, 0, 0);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #butn1 {
+          background-position-y: 1000%;
+        }
+
+        #butn1, #butns, #butn3, #butn4, #butn5,
+        #butn6, #butn7, #butn8, #butn9, #butn0 {
+            background-color: rgb(0, 1, 83);
+            border-radius: 25%;
+            padding: 50px 50px;
+            font-size: large;
+            font-weight: bold;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: 0ms.1s;
+        }
+
+        #inputnumber1 {
+          background-color: slategray;
+          height: 65px;
+          width: 600px;
+          border-radius: 15px;
+          display: flex;
+          align-items: center;
+          padding-left: 15px;
+          font-size: 28px;
+          justify-content: flex-start;
+          padding-right: 15px;
+
+        }
+
+
+        #AC, #addbutn, #equalbutn, #multibutn, #subtractbutn, #divisionbutn, #decimalbutn, #bracketbutn {
+            background-color: rgb(173, 173, 191);
+            border-radius: 25%;
+            padding: 50px 50px;
+            font-size: large;
+            font-weight: bold;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        #inputnumber1 {
+            background-color: slategray;
+            height: 65px;
+            width: 615px;
+            text-align: left;
+            border-radius: 15px;
+        }
+
+        #red {
+            background-color: red;
+            padding: 10px;
+            cursor: pointer;
+            width: 50px;
+            height: 25px;
+            border-radius: 15px;
+        }
+        #blue {
+            background-color: blue;
+            padding: 10px;
+            cursor: pointer;
+            width: 50px;
+            height: 25px;
+            border-radius: 15px;
+        }
+        #black {
+            background-color: grey;
+            padding: 10px;
+            cursor: pointer;
+            width: 50px;
+            height: 25px;
+            border-radius: 15px;
+        }
+        #themedropdown {
+            background-color: rgb(173, 173, 191);
+            border-radius: 15px;
+            padding: 10px 10px;
+            font-size: medium;
+            font-weight: bold;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+        #butn1, #butns, #butn3, #butn4, #butn5,
+        #butn6, #butn7, #butn8, #butn9, #butn0 {
+          transition: background-color 0.1s ease;
+          background: linear-gradient(145deg, #0a0f8a, #02044d);
+          color: rgb(255, 255, 255);
+          border: black solid 2px;
+        }
+        #AC, #addbutn, #equalbutn, #multibutn, #subtractbutn, #divisionbutn, #decimalbutn {
+          transition: background-color 0.1s ease;
+          background: linear-gradient(145deg, #b9b9b9, #dcdcdc);
+          color: rgb(0, 0, 0);
+          border: black solid 2px;
+        }
+        #AC {
+          background: linear-gradient(145deg, #ff5f5f, #c63b3b);
+          color: white;
+        }
+
+        #equalbutn {
+        background: linear-gradient(145deg, #4caf50, #2e7d32);
+        color: white;
+        }
+        #inputnumber1 {
+          padding: 12px;
+          font-size: 28px;
+          font-family: 'Orbitron', sans-serif;
+          box-shadow: inset 0 0 10px rgba(0,0,0,0.4);
+          text-align: left;
+        }
+        button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.5);
+        }
+
+        button:active {
+        transform: scale(0.96);
+        }
+
+        button {
+          box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+        }
+        #butn0 {
+          border-radius: 25px;
+        }
+    </style>
+</head>
+<body>
+<center>
+<strong>
+<table style="border-spacing:10px;">
+  <tr>
+    <td><button onclick="clearDisplay()" id="AC">C</button></td>
+    <td><button onclick="brackets()" id="bracketbutn">()</button></td>
+    <td><button onclick="division()" id="divisionbutn">÷</button></td>
+    <td><button onclick="multiply()" id="multibutn">x</button></td>
+  </tr>
+
+  <tr>
+    <td><button onclick="seven(7)" id="butn7">7</button></td>
+    <td><button onclick="eight(8)" id="butn8">8</button></td>
+    <td><button onclick="nine(9)" id="butn9">9</button></td>
+    <td><button onclick="subtraction()" id="subtractbutn">-</button></td>
+  </tr>
+
+  <tr>
+    <td><button onclick="four(4)" id="butn4">4</button></td>
+    <td><button onclick="five(5)" id="butn5">5</button></td>
+    <td><button onclick="six(6)" id="butn6">6</button></td>
+    <td><button onclick="add()" id="addbutn">+</button></td>
+  </tr>
+
+  <tr>
+    <td><button onclick="one(1)" id="butn1">1</button></td>
+    <td><button onclick="two(2)" id="butns">2</button></td>
+    <td><button onclick="three(3)" id="butn3">3</button></td>
+    <td rowspan="2"><button onclick="equal()" id="equalbutn" style="height: -100%;">=</button></td>
+  </tr>
+
+  <tr>
+    <td colspan="2"><button onclick="zero(0)" id="butn0" style="width:100%;">0</button></td>
+    <td><button onclick="decimal()" id="decimalbutn">.</button></td>
+  </tr>
+</table>
+<div id="inputnumber1"></div>
+</center>
+<div class="dropdown">
+  <button id="themedropdown" onclick="toggle()">Select a color theme (click to open/close)</button>
+  <div id="content" class="content">
+    <div id="red" onclick ="red()">Red</div>
+    <div id="blue" onclick ="blue()">Blue</div>
+    <div id="black" onclick ="black()">Black</div>
+  </div>
+</div>
+</strong>
+
+<script>
+function toggle() {
+  const c = document.getElementById("content");
+  c.style.display = c.style.display === "block" ? "none" : "block";
+}
+
+function red() {
+  document.querySelectorAll("#AC, #addbutn, #equalbutn, #multibutn, #subtractbutn, #divisionbutn, #decimalbutn").forEach(button => {
+    button.style.backgroundColor = "rgb(255, 0, 0)";
+  });
+  document.body.style.backgroundColor = "rgb(200, 0, 0)";
+  const buttons = document.querySelectorAll("#butn1, #butns, #butn3, #butn4, #butn5, #butn6, #butn7, #butn8, #butn9, #butn0");
+  buttons.forEach(button => {
+    button.style.backgroundColor = "rgb(139, 0, 0)";
+  });
+}
+
+function blue() {
+  document.querySelectorAll("#AC, #addbutn, #equalbutn, #multibutn, #subtractbutn, #divisionbutn, #decimalbutn").forEach(button => {
+    button.style.backgroundColor = "rgb(0, 0, 255)";
+  });
+  document.body.style.backgroundColor = "rgb(0, 0, 139)";
+  const buttons = document.querySelectorAll("#butn1, #butns, #butn3, #butn4, #butn5, #butn6, #butn7, #butn8, #butn9, #butn0");
+  buttons.forEach(button => {
+    button.style.backgroundColor = "rgb(0, 0, 0)";
+  });
+}
+
+function black() {
+  document.querySelectorAll("#AC, #addbutn, #equalbutn, #multibutn, #subtractbutn, #divisionbutn, #decimalbutn").forEach(button => {
+    button.style.backgroundColor = "rgb(173, 173, 191)";
+  });
+  document.body.style.backgroundColor = "rgb(0, 0, 0)";
+  const buttons = document.querySelectorAll("#butn1, #butns, #butn3, #butn4, #butn5, #butn6, #butn7, #butn8, #butn9, #butn0");
+  buttons.forEach(button => {
+    button.style.backgroundColor = "rgb(0, 1, 83)";
+  });
+}
+
+function brackets() {
+    const display = document.getElementById("inputnumber1");
+    const lastChar = display.innerHTML.slice(-1);
+    if (lastChar === "(") {
+        display.innerHTML += ")";
+    } else if (lastChar === ")" || /\d/.test(lastChar)) {
+        display.innerHTML += "*(";
+    } else {
+        display.innerHTML += "(";
+    }
+}
+
+const display = document.getElementById("inputnumber1");
+
+function clearDisplay() {
+    display.innerHTML = "";
+}
+
+function appendNum(num) {
+    display.innerHTML += num;
+}
+
+function one(num) { appendNum(num); }
+function two(num) { appendNum(num); }
+function three(num) { appendNum(num); }
+function four(num) { appendNum(num); }
+function five(num) { appendNum(num); }
+function six(num) { appendNum(num); }
+function seven(num) { appendNum(num); }
+function eight(num) { appendNum(num); }
+function nine(num) { appendNum(num); }
+function zero(num) { appendNum(num); }
+
+function decimal() {
+    if (!/\.\d*$/.test(display.innerHTML)) {
+        display.innerHTML += ".";
+    }
+}
+
+function add() {
+    if (display.innerHTML !== "" && !/[+\-x÷]$/.test(display.innerHTML)) {
+        display.innerHTML += "+";
+    }
+}
+
+function multiply() {
+    if (display.innerHTML !== "" && !/[+\-x÷]$/.test(display.innerHTML)) {
+        display.innerHTML += "x";
+    }
+}
+
+function matherror() {
+  if (display.innerHTML.includes("0÷0")) {
+    display.innerHTML = display.innerHTML.replace("0÷0", "NaN");
+  }
+}
+
+function subtraction() {
+    if (display.innerHTML !== "" && !/[+\-x÷]$/.test(display.innerHTML)) {
+        display.innerHTML += "-";
+    }
+}
+
+function division() {
+    if (display.innerHTML !== "" && !/[+\-x÷]$/.test(display.innerHTML)) {
+        display.innerHTML += "÷";
+    }
+}
+
+function equal() {
+    if (!display.innerHTML) return;
+    let exp = display.innerHTML.replace(/x/g, "*").replace(/÷/g, "/");
+    display.innerHTML = Function("return " + exp)();
+}
+</script>
+</body>
+</html>
